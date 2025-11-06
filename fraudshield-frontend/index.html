@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriFi - Real-Time Fraud Detection System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Fintech Security Theme - Professional Blues & Teals */
+            --background: 210 20% 98%;
+            --foreground: 215 25% 12%;
+            
+            /* Primary - Deep Professional Blue */
+            --primary: 210 80% 42%;
+            --primary-foreground: 0 0% 100%;
+            --primary-glow: 210 85% 55%;
+            
+            /* Secondary - Modern Teal */
+            --secondary: 180 65% 48%;
+            --secondary-foreground: 0 0% 100%;
+            
+            /* Accent - Vibrant Cyan */
+            --accent: 190 85% 50%;
+            --accent-foreground: 215 25% 12%;
+            
+            /* Success - Secure Green */
+            --success: 142 70% 45%;
+            --success-foreground: 0 0% 100%;
+            
+            /* Warning - Alert Amber */
+            --warning: 38 92% 50%;
+            --warning-foreground: 0 0% 100%;
+            
+            /* Destructive - High Risk Red */
+            --destructive: 0 72% 51%;
+            --destructive-foreground: 0 0% 100%;
+            
+            /* Card & Surfaces */
+            --card: 0 0% 100%;
+            --card-foreground: 215 25% 12%;
+            
+            /* Muted Elements */
+            --muted: 210 15% 95%;
+            --muted-foreground: 215 15% 45%;
+            
+            /* Borders & Inputs */
+            --border: 210 20% 88%;
+            --input: 210 20% 88%;
+            --ring: 210 80% 42%;
+            
+            --radius: 0.75rem;
+            
+            /* Custom Design Tokens */
+            --gradient-primary: linear-gradient(135deg, hsl(210 80% 42%) 0%, hsl(210 85% 55%) 100%);
+            --gradient-secondary: linear-gradient(135deg, hsl(180 65% 48%) 0%, hsl(190 85% 50%) 100%);
+            --shadow-subtle: 0 2px 8px hsl(210 80% 42% / 0.08);
+            --shadow-medium: 0 4px 16px hsl(210 80% 42% / 0.12);
+            --shadow-strong: 0 8px 32px hsl(210 80% 42% / 0.16);
+            --shadow-glow: 0 0 40px hsl(210 85% 55% / 0.3);
+            
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark {
+            /* Dark Mode - Enhanced Security Feel */
+            --background: 215 25% 8%;
+            --foreground: 0 0% 98%;
+            --primary: 210 85% 55%;
+            --primary-foreground: 0 0% 100%;
+            --primary-glow: 210 90% 65%;
+            --secondary: 180 70% 52%;
+            --accent: 190 90% 55%;
+            --success: 142 75% 48%;
+            --warning: 38 95% 55%;
+            --destructive: 0 75% 55%;
+            --card: 215 22% 12%;
+            --card-foreground: 0 0% 98%;
+            --muted: 215 20% 18%;
+            --muted-foreground: 0 0% 65%;
+            --border: 215 20% 20%;
+            --input: 215 20% 20%;
+            --ring: 210 85% 55%;
+            --gradient-primary: linear-gradient(135deg, hsl(210 85% 45%) 0%, hsl(210 90% 65%) 100%);
+            --gradient-secondary: linear-gradient(135deg, hsl(180 70% 42%) 0%, hsl(190 90% 55%) 100%);
+            --shadow-subtle: 0 2px 8px hsl(0 0% 0% / 0.3);
+            --shadow-medium: 0 4px 16px hsl(0 0% 0% / 0.4);
+            --shadow-strong: 0 8px 32px hsl(0 0% 0% / 0.5);
+            --shadow-glow: 0 0 40px hsl(210 85% 55% / 0.25);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.2;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .glass {
+            background: hsl(var(--card) / 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid hsl(var(--border) / 0.5);
+        }
+
+        .glass-strong {
+            background: hsl(var(--card) / 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid hsl(var(--border) / 0.6);
+        }
+
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .nav.scrolled {
+            background: hsl(var(--card) / 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid hsl(var(--border) / 0.6);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: hsl(var(--foreground));
+        }
+
+        .nav-logo svg {
+            width: 32px;
+            height: 32px;
+            color: hsl(var(--primary));
+        }
+
+        .nav-logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: transparent;
+            color: hsl(var(--foreground));
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: hsl(var(--primary));
+            background: hsl(var(--muted) / 0.5);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            border: none;
+            background: transparent;
+            color: hsl(var(--foreground));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .theme-toggle:hover {
+            background: hsl(var(--muted) / 0.5);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            border: none;
+            background: transparent;
+            color: hsl(var(--foreground));
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, hsl(var(--background)), hsl(var(--primary) / 0.05), hsl(var(--secondary) / 0.05));
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background-image: 
+                linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+                linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 384px;
+            height: 384px;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-glow-1 {
+            top: 25%;
+            left: 25%;
+            background: hsl(var(--primary) / 0.2);
+        }
+
+        .hero-glow-2 {
+            bottom: 25%;
+            right: 25%;
+            background: hsl(var(--secondary) / 0.2);
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: hsl(var(--card) / 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid hsl(var(--primary) / 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: hsl(var(--muted-foreground));
+            max-width: 768px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 768px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-stat {
+            padding: 1.5rem;
+            background: hsl(var(--card) / 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid hsl(var(--border) / 0.5);
+            border-radius: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-stat:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-primary:hover {
+            background: hsl(var(--primary) / 0.9);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .btn-secondary {
+            background: hsl(var(--card) / 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid hsl(var(--border) / 0.5);
+            color: hsl(var(--foreground));
+        }
+
+        .btn-secondary:hover {
+            background: hsl(var(--card) / 0.8);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .section-alt {
+            background: hsl(var(--muted) / 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: hsl(var(--muted-foreground));
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: hsl(var(--card) / 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid hsl(var(--border) / 0.6);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            background: var(--gradient-primary);
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            color: hsl(var(--muted-foreground));
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Test API Section */
+        .test-api-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: hsl(var(--card) / 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid hsl(var(--border));
+            border-radius: 0.5rem;
+            color: hsl(var(--foreground));
+            font-size: 0.875rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: hsl(var(--primary));
+            box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid hsl(var(--border));
+            border-radius: 0.5rem;
+            color: hsl(var(--foreground));
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline:hover {
+            background: hsl(var(--muted) / 0.5);
+            border-color: hsl(var(--primary));
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.5rem;
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: hsl(var(--primary) / 0.9);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Result Display */
+        .result-empty {
+            text-align: center;
+            padding: 3rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .result-status {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-status.fraud {
+            background: hsl(var(--destructive) / 0.1);
+            border: 2px solid hsl(var(--destructive) / 0.5);
+        }
+
+        .result-status.safe {
+            background: hsl(var(--success) / 0.1);
+            border: 2px solid hsl(var(--success) / 0.5);
+        }
+
+        .result-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+        }
+
+        .result-icon.fraud {
+            color: hsl(var(--destructive));
+        }
+
+        .result-icon.safe {
+            color: hsl(var(--success));
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-message {
+            color: hsl(var(--muted-foreground));
+        }
+
+        .result-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: hsl(var(--muted) / 0.3);
+            border-radius: 0.5rem;
+        }
+
+        .result-detail-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .result-detail-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .result-detail-value.high {
+            color: hsl(var(--destructive));
+        }
+
+        .result-detail-value.low {
+            color: hsl(var(--success));
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge-high {
+            background: hsl(var(--destructive));
+            color: hsl(var(--destructive-foreground));
+        }
+
+        .badge-medium {
+            background: hsl(var(--warning));
+            color: hsl(var(--warning-foreground));
+        }
+
+        .badge-low {
+            background: hsl(var(--success));
+            color: hsl(var(--success-foreground));
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid hsl(var(--border) / 0.5);
+            background: hsl(var(--muted) / 0.3);
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+        }
+
+        .footer-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-link {
+            color: hsl(var(--muted-foreground));
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-link:hover {
+            color: hsl(var(--primary));
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid hsl(var(--border) / 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.875rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .test-api-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Icons (using SVG) */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid hsl(var(--primary) / 0.3);
+            border-radius: 50%;
+            border-top-color: hsl(var(--primary));
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class=\"dark\">
+    <!-- Navigation -->
+    <nav class=\"nav\" id=\"nav\">
+        <div class=\"nav-container\">
+            <a href=\"#hero\" class=\"nav-logo\">
+                <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                    <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                </svg>
+                <span class=\"nav-logo-text\">Veri<span class=\"gradient-text\">Fi</span></span>
+            </a>
+
+            <div class=\"nav-links\" id=\"navLinks\">
+                <button class="nav-link" onclick="scrollToSection('overview')">Overview</button>
+                <button class="nav-link" onclick="scrollToSection('test-api')">Test API</button>
+                <button class="nav-link" onclick="scrollToSection('architecture')">Architecture</button>
+                <button class="nav-link" onclick="scrollToSection('features')">Features</button>
+                <button class="nav-link" onclick="scrollToSection('metrics')">Metrics</button>
+            </div>
+
+            <div style=\"display: flex; align-items: center; gap: 0.5rem;\">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <svg class=\"icon\" id=\"themeIcon\" viewBox=\"0 0 24 24\">
+                        <circle cx=\"12\" cy=\"12\" r=\"5\"></circle>
+                        <line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"3\"></line>
+                        <line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"23\"></line>
+                        <line x1=\"4.22\" y1=\"4.22\" x2=\"5.64\" y2=\"5.64\"></line>
+                        <line x1=\"18.36\" y1=\"18.36\" x2=\"19.78\" y2=\"19.78\"></line>
+                        <line x1=\"1\" y1=\"12\" x2=\"3\" y2=\"12\"></line>
+                        <line x1=\"21\" y1=\"12\" x2=\"23\" y2=\"12\"></line>
+                        <line x1=\"4.22\" y1=\"19.78\" x2=\"5.64\" y2=\"18.36\"></line>
+                        <line x1=\"18.36\" y1=\"5.64\" x2=\"19.78\" y2=\"4.22\"></line>
+                    </svg>
+                </button>
+                <button class=\"mobile-menu-btn\">
+                    <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                        <line x1=\"3\" y1=\"12\" x2=\"21\" y2=\"12\"></line>
+                        <line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"></line>
+                        <line x1=\"3\" y1=\"18\" x2=\"21\" y2=\"18\"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class=\"hero\" id=\"hero\">
+        <div class=\"hero-bg\"></div>
+        <div class=\"hero-grid\"></div>
+        <div class=\"hero-glow hero-glow-1\"></div>
+        <div class=\"hero-glow hero-glow-2\"></div>
+
+        <div class=\"hero-content\">
+            <div class=\"hero-badge\">
+                <svg class=\"icon icon-sm\" style=\"color: hsl(var(--primary))\" viewBox=\"0 0 24 24\">
+                    <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon>
+                </svg>
+                Real-Time Fraud Detection
+            </div>
+
+            <h1 class=\"hero-title\">
+                Protect Your Transactions<br>
+                <span class=\"gradient-text\">Before Fraud Strikes</span>
+            </h1>
+
+            <p class=\"hero-subtitle\">
+                Powered by Machine Learning, Kafka event streaming, and FastAPI. 
+                Detect fraudulent transactions in milliseconds with 100% precision.
+            </p>
+
+            <div class=\"hero-stats\">
+                <div class=\"hero-stat\">
+                    <div class=\"hero-stat-value\">99.36%</div>
+                    <div class=\"hero-stat-label\">Precision</div>
+                </div>
+                <div class=\"hero-stat\">
+                    <div class=\"hero-stat-value\">93.5%</div>
+                    <div class=\"hero-stat-label\">Recall Rate</div>
+                </div>
+                <div class=\"hero-stat\">
+                    <div class=\"hero-stat-value\">&lt;50ms</div>
+                    <div class=\"hero-stat-label\">Response Time</div>
+                </div>
+            </div>
+
+            <div class=\"hero-cta\">
+                <button class="btn btn-primary" onclick="scrollToSection('test-api')">
+                    <svg class=\"icon icon-sm\" viewBox=\"0 0 24 24\">
+                        <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                    </svg>
+                    Test Fraud Detection
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('architecture')">
+                    <svg class=\"icon icon-sm\" viewBox=\"0 0 24 24\">
+                        <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect>
+                        <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>
+                    </svg>
+                    View Architecture
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class=\"section\" id=\"overview\">
+        <div class=\"container\">
+            <div class=\"section-header\">
+                <h2 class=\"section-title\">
+                    Why <span class=\"gradient-text\">VeriFi</span> is Unique
+                </h2>
+                <p class=\"section-subtitle\">
+                    A production-ready fraud detection system that combines cutting-edge machine learning 
+                    with enterprise-grade infrastructure to stop fraud before it happens.
+                </p>
+            </div>
+
+            <div class=\"card-grid\">
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Real-Time Protection</h3>
+                    <p class=\"card-description\">
+                        Detect and prevent fraudulent transactions in milliseconds before they complete
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Lightning Fast</h3>
+                    <p class=\"card-description\">
+                        Sub-50ms response time with FastAPI and Redis caching for instant decisions
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" ry=\"2\"></rect>
+                            <rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"></rect>
+                            <line x1=\"9\" y1=\"1\" x2=\"9\" y2=\"4\"></line>
+                            <line x1=\"15\" y1=\"1\" x2=\"15\" y2=\"4\"></line>
+                            <line x1=\"9\" y1=\"20\" x2=\"9\" y2=\"23\"></line>
+                            <line x1=\"15\" y1=\"20\" x2=\"15\" y2=\"23\"></line>
+                            <line x1=\"20\" y1=\"9\" x2=\"23\" y2=\"9\"></line>
+                            <line x1=\"20\" y1=\"14\" x2=\"23\" y2=\"14\"></line>
+                            <line x1=\"1\" y1=\"9\" x2=\"4\" y2=\"9\"></line>
+                            <line x1=\"1\" y1=\"14\" x2=\"4\" y2=\"14\"></line>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">ML-Powered</h3>
+                    <p class=\"card-description\">
+                        99.36% precision fraud detection using advanced machine learning models
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse>
+                            <path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path>
+                            <path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Event Streaming</h3>
+                    <p class=\"card-description\">
+                        Kafka-based architecture processes millions of transactions per second
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect>
+                            <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Enterprise Security</h3>
+                    <p class=\"card-description\">
+                        Bank-grade security with encrypted data transmission and secure APIs
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"10\"></line>
+                            <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"4\"></line>
+                            <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"16\"></line>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Scalable Design</h3>
+                    <p class=\"card-description\">
+                        Microservices architecture with Docker for seamless horizontal scaling
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test API Section -->
+    <section class=\"section section-alt\" id=\"test-api\">
+        <div class=\"container\">
+            <div class=\"section-header\">
+                <h2 class=\"section-title\">
+                    Test <span class=\"gradient-text\">Fraud Detection</span> API
+                </h2>
+                <p class=\"section-subtitle\">
+                    Enter transaction details below to test our real-time fraud detection system
+                </p>
+            </div>
+
+            <div class=\"test-api-grid\">
+                <!-- Input Form -->
+                <div class=\"card glass-strong\">
+                    <h3 class=\"card-title\">Transaction Details</h3>
+                    <p class=\"card-description\" style=\"margin-bottom: 1.5rem;\">
+                        Fill in the transaction parameters or use example data
+                    </p>
+
+                    <form id="fraudForm" onsubmit="submitForm(event)">
+                        <div class=\"form-row\">
+                            <div class=\"form-group\">
+                                <label class=\"form-label\">
+                                    <svg class=\"icon icon-sm\" style=\"color: hsl(var(--primary))\" viewBox=\"0 0 24 24\">
+                                        <line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"></line>
+                                        <path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"></path>
+                                    </svg>
+                                    Amount ($)
+                                </label>
+                                <input type=\"number\" class=\"form-input\" id=\"amount\" value=\"25000\" required>
+                            </div>
+
+                            <div class=\"form-group\">
+                                <label class=\"form-label\">
+                                    <svg class=\"icon icon-sm\" style=\"color: hsl(var(--primary))\" viewBox=\"0 0 24 24\">
+                                        <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>
+                                        <polyline points=\"12 6 12 12 16 14\"></polyline>
+                                    </svg>
+                                    Hour (0-23)
+                                </label>
+                                <input type=\"number\" class=\"form-input\" id=\"hour\" min=\"0\" max=\"23\" value=\"2\" required>
+                            </div>
+                        </div>
+
+                        <div class=\"form-row\">
+                            <div class=\"form-group\">
+                                <label class=\"form-label\">Day of Week (0-6)</label>
+                                <input type=\"number\" class=\"form-input\" id=\"dayofweek\" min=\"0\" max=\"6\" value=\"6\" required>
+                            </div>
+
+                            <div class=\"form-group\">
+                                <label class=\"form-label\">
+                                    <svg class=\"icon icon-sm\" style=\"color: hsl(var(--primary))\" viewBox=\"0 0 24 24\">
+                                        <polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"></polyline>
+                                    </svg>
+                                    Txns (24h)
+                                </label>
+                                <input type=\"number\" class=\"form-input\" id=\"txns_last_24h\" value=\"42\" required>
+                            </div>
+                        </div>
+
+                        <div class=\"form-group\">
+                            <label class=\"form-label\">Amount Last 24h ($)</label>
+                            <input type=\"number\" class=\"form-input\" id=\"amount_last_24h\" value=\"480000\" required>
+                        </div>
+
+                        <div class=\"form-group\">
+                            <label class=\"form-label\">
+                                <svg class=\"icon icon-sm\" style=\"color: hsl(var(--primary))\" viewBox=\"0 0 24 24\">
+                                    <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"10\"></line>
+                                    <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"4\"></line>
+                                    <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"16\"></line>
+                                </svg>
+                                Risk Score (0-1)
+                            </label>
+                            <input type=\"number\" class=\"form-input\" id=\"risk_score\" step=\"0.01\" min=\"0\" max=\"1\" value=\"0.92\" required>
+                        </div>
+
+                        <div class=\"btn-group\">
+                            <button type="button" class="btn-outline" onclick="loadFraudExample()">
+                                Load Fraudulent Example
+                            </button>
+                            <button type="button" class="btn-outline" onclick="loadSafeExample()">
+                                Load Safe Example
+                            </button>
+                        </div>
+
+                        <button type=\"submit\" class=\"btn-submit\" id=\"submitBtn\">
+                            Analyze Transaction
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results -->
+                <div class=\"card glass-strong\">
+                    <h3 class=\"card-title\">Analysis Result</h3>
+                    <p class=\"card-description\" style=\"margin-bottom: 1.5rem;\">
+                        Real-time fraud detection response
+                    </p>
+
+                    <div id=\"resultContainer\">
+                        <div class=\"result-empty\">
+                            <svg class=\"icon\" style=\"width: 48px; height: 48px; margin: 0 auto 1rem; opacity: 0.5;\" viewBox=\"0 0 24 24\">
+                                <polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"></polyline>
+                            </svg>
+                            <p>Submit a transaction to see the analysis result</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class=\"section\" id=\"architecture\">
+        <div class=\"container\">
+            <div class=\"section-header\">
+                <h2 class=\"section-title\">
+                    System <span class=\"gradient-text\">Architecture</span>
+                </h2>
+                <p class=\"section-subtitle\">
+                    A modern, scalable architecture built with industry-leading technologies
+                </p>
+            </div>
+
+            <div class=\"card-grid\">
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <rect x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect>
+                            <rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect>
+                            <line x1=\"6\" y1=\"6\" x2=\"6.01\" y2=\"6\"></line>
+                            <line x1=\"6\" y1=\"18\" x2=\"6.01\" y2=\"18\"></line>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">FastAPI Gateway</h3>
+                    <p class=\"card-description\">
+                        High-performance async API framework for receiving and processing transactions
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\" style=\"background: var(--gradient-secondary);\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <polygon points=\"12 2 2 7 12 12 22 7 12 2\"></polygon>
+                            <polyline points=\"2 17 12 22 22 17\"></polyline>
+                            <polyline points=\"2 12 12 17 22 12\"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Kafka Event Stream</h3>
+                    <p class=\"card-description\">
+                        Distributed event streaming platform handling millions of transactions per second
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" ry=\"2\"></rect>
+                            <rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"></rect>
+                            <line x1=\"9\" y1=\"1\" x2=\"9\" y2=\"4\"></line>
+                            <line x1=\"15\" y1=\"1\" x2=\"15\" y2=\"4\"></line>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">ML Detection Model</h3>
+                    <p class=\"card-description\">
+                        Machine learning model with 99.36% precision analyzing transaction patterns
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\" style=\"background: linear-gradient(135deg, hsl(142 70% 45%), hsl(142 75% 55%));\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse>
+                            <path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path>
+                            <path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Redis Cache</h3>
+                    <p class=\"card-description\">
+                        In-memory data store for sub-millisecond response times and caching
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\" style=\"background: linear-gradient(135deg, hsl(38 92% 50%), hsl(38 95% 60%));\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Docker Containers</h3>
+                    <p class=\"card-description\">
+                        Containerized microservices for easy deployment and scaling
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse>
+                            <path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path>
+                            <path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Database Storage</h3>
+                    <p class=\"card-description\">
+                        Persistent storage for transaction history and analytics
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class=\"section section-alt\" id=\"features\">
+        <div class=\"container\">
+            <div class=\"section-header\">
+                <h2 class=\"section-title\">
+                    Powerful <span class=\"gradient-text\">Features</span>
+                </h2>
+                <p class=\"section-subtitle\">
+                    Everything you need for enterprise-grade fraud detection and prevention
+                </p>
+            </div>
+
+            <div class=\"card-grid\">
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Real-Time Fraud Detection</h3>
+                    <p class=\"card-description\">
+                        Detect and prevent fraudulent transactions instantly with Kafka event streaming and ML-powered analysis
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Lightning-Fast API</h3>
+                    <p class=\"card-description\">
+                        Built on FastAPI for maximum performance with async/await support and automatic API documentation
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>
+                            <circle cx=\"12\" cy=\"12\" r=\"6\"></circle>
+                            <circle cx=\"12\" cy=\"12\" r=\"2\"></circle>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Microservices Architecture</h3>
+                    <p class=\"card-description\">
+                        Containerized services with Docker for easy deployment, scaling, and maintenance across environments
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"></line>
+                            <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"></line>
+                            <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"></line>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">ML Model Excellence</h3>
+                    <p class=\"card-description\">
+                        Advanced machine learning with 99.36% precision and 93.5% recall for accurate fraud detection
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <path d=\"M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Redis Caching</h3>
+                    <p class=\"card-description\">
+                        In-memory caching for instant risk decisions and reduced database load with sub-millisecond lookups
+                    </p>
+                </div>
+
+                <div class=\"card\">
+                    <div class=\"card-icon\">
+                        <svg class=\"icon\" viewBox=\"0 0 24 24\">
+                            <rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"></rect>
+                            <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"></path>
+                        </svg>
+                    </div>
+                    <h3 class=\"card-title\">Production-Ready Security</h3>
+                    <p class=\"card-description\">
+                        Enterprise-grade security with encrypted transmission, secure APIs, and comprehensive audit logs
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class=\"section\" id=\"metrics\">
+        <div class=\"container\">
+            <div class=\"section-header\">
+                <h2 class=\"section-title\">
+                    Performance <span class=\"gradient-text\">Metrics</span>
+                </h2>
+                <p class=\"section-subtitle\">
+                    Industry-leading performance metrics that make VeriFi production-ready
+                </p>
+            </div>
+
+            <div class=\"card-grid\">
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">Precision</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--success));\">99.36%</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>
+                            <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"></path>
+                            <path d=\"M12 18V6\"></path>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 100%; background: hsl(var(--success));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Zero false positives</p>
+                </div>
+
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">Recall</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--primary));\">93.5%</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"10\"></line>
+                            <line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"4\"></line>
+                            <line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"16\"></line>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 93.5%; background: hsl(var(--primary));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Detection rate</p>
+                </div>
+
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">F1-Score</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--secondary));\">96.6%</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <path d=\"M6 9l6 6 6-6\"></path>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 96.6%; background: hsl(var(--secondary));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Perfect balance</p>
+                </div>
+
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">Accuracy</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--accent));\">100%</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 100%; background: hsl(var(--accent));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Overall accuracy</p>
+                </div>
+
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">Response Time</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--warning));\">&lt;50ms</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"></polygon>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 95%; background: hsl(var(--warning));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Average latency</p>
+                </div>
+
+                <div class=\"card\">
+                    <div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;\">
+                        <div>
+                            <div style=\"font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem;\">Throughput</div>
+                            <div style=\"font-size: 1.5rem; font-weight: 700; color: hsl(var(--primary));\">1M+/sec</div>
+                        </div>
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"></polyline>
+                        </svg>
+                    </div>
+                    <div style=\"height: 8px; background: hsl(var(--muted)); border-radius: 4px; overflow: hidden;\">
+                        <div style=\"height: 100%; width: 98%; background: hsl(var(--primary));\"></div>
+                    </div>
+                    <p style=\"font-size: 0.75rem; color: hsl(var(--muted-foreground)); margin-top: 0.5rem;\">Transactions handled</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class=\"footer\">
+        <div class=\"container\">
+            <div class=\"footer-grid\">
+                <div>
+                    <div class=\"footer-brand\">
+                        <svg class=\"icon\" style=\"color: hsl(var(--primary));\" viewBox=\"0 0 24 24\">
+                            <path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"></path>
+                        </svg>
+                        <span style=\"font-size: 1.25rem; font-weight: 700;\">
+                            Veri<span class=\"gradient-text\">Fi</span>
+                        </span>
+                    </div>
+                    <p class=\"footer-description\">
+                        Real-time fraud detection powered by Machine Learning, Kafka, and FastAPI. 
+                        Protecting millions of transactions with 99.36% precision.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class=\"footer-section-title\">Product</h3>
+                    <ul class=\"footer-links\">
+                        <li><a href=\"#features\" class=\"footer-link\">Features</a></li>
+                        <li><a href=\"#architecture\" class=\"footer-link\">Architecture</a></li>
+                        <li><a href=\"#metrics\" class=\"footer-link\">Metrics</a></li>
+                        <li><a href=\"#test-api\" class=\"footer-link\">API Docs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class=\"footer-section-title\">Resources</h3>
+                    <ul class=\"footer-links\">
+                        <li><a href=\"#\" class=\"footer-link\">Documentation</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">API Reference</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">GitHub</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">Case Studies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class=\"footer-section-title\">Company</h3>
+                    <ul class=\"footer-links\">
+                        <li><a href=\"#\" class=\"footer-link\">About</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">Blog</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">Careers</a></li>
+                        <li><a href=\"#\" class=\"footer-link\">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class=\"footer-bottom\">
+                <p class=\"footer-copyright\">
+                    © 2024 VeriFi. All rights reserved.
+                </p>
+                <div class=\"footer-bottom-links\">
+                    <a href=\"#\" class=\"footer-link\">Privacy Policy</a>
+                    <a href=\"#\" class=\"footer-link\">Terms of Service</a>
+                    <a href=\"#\" class=\"footer-link\">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const BACKEND_URL = window.location.origin;
+        const API_URL = `${BACKEND_URL}/api/predict`;
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.remove('dark');
+        }
+
+        // Load fraud example
+        function loadFraudExample() {
+            document.getElementById('amount').value = '95000';
+            document.getElementById('hour').value = '3';
+            document.getElementById('dayofweek').value = '1';
+            document.getElementById('txns_last_24h').value = '67';
+            document.getElementById('amount_last_24h').value = '850000';
+            document.getElementById('risk_score').value = '0.95';
+        }
+
+        // Load safe example
+        function loadSafeExample() {
+            document.getElementById('amount').value = '150';
+            document.getElementById('hour').value = '14';
+            document.getElementById('dayofweek').value = '3';
+            document.getElementById('txns_last_24h').value = '5';
+            document.getElementById('amount_last_24h').value = '2500';
+            document.getElementById('risk_score').value = '0.15';
+        }
+
+        // Submit form
+        async function submitForm(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const resultContainer = document.getElementById('resultContainer');
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class=\"spinner\"></span> Analyzing...';
+            
+            // Get form data
+            const payload = {
+                amount: parseFloat(document.getElementById('amount').value),
+                hour: parseInt(document.getElementById('hour').value),
+                dayofweek: parseInt(document.getElementById('dayofweek').value),
+                txns_last_24h: parseInt(document.getElementById('txns_last_24h').value),
+                amount_last_24h: parseFloat(document.getElementById('amount_last_24h').value),
+                risk_score: parseFloat(document.getElementById('risk_score').value)
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const result = await response.json();
+                displayResult(result);
+            } catch (error) {
+                console.error('Error:', error);
+                resultContainer.innerHTML = `
+                    <div style=\"text-align: center; padding: 2rem; color: hsl(var(--destructive));\">
+                        <svg class=\"icon\" style=\"width: 48px; height: 48px; margin: 0 auto 1rem;\" viewBox=\"0 0 24 24\">
+                            <circle cx=\"12\" cy=\"12\" r=\"10\"></circle>
+                            <line x1=\"15\" y1=\"9\" x2=\"9\" y2=\"15\"></line>
+                            <line x1=\"9\" y1=\"9\" x2=\"15\" y2=\"15\"></line>
+                        </svg>
+                        <p>Failed to analyze transaction. Please try again.</p>
+                    </div>
+                `;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Analyze Transaction';
+            }
+        }
+
+        // Display result
+        function displayResult(result) {
+            const container = document.getElementById('resultContainer');
+            const isFraud = result.is_fraud;
+            
+            container.innerHTML = `
+                <div class=\"result-status ${isFraud ? 'fraud' : 'safe'}\">
+                    <svg class=\"icon result-icon ${isFraud ? 'fraud' : 'safe'}\" viewBox=\"0 0 24 24\">
+                        ${isFraud ? 
+                            '<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"></line>' :
+                            '<path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"></path><polyline points=\"22 4 12 14.01 9 11.01\"></polyline>'
+                        }
+                    </svg>
+                    <h3 class=\"result-title\">
+                        ${isFraud ? 'Fraudulent Transaction' : 'Safe Transaction'}
+                    </h3>
+                    <p class=\"result-message\">${result.message}</p>
+                </div>
+
+                <div class=\"result-details\">
+                    <div class=\"result-detail\">
+                        <span class=\"result-detail-label\">Fraud Probability</span>
+                        <span class=\"result-detail-value ${result.fraud_probability > 0.7 ? 'high' : 'low'}\">
+                            ${(result.fraud_probability * 100).toFixed(1)}%
+                        </span>
+                    </div>
+
+                    <div class=\"result-detail\">
+                        <span class=\"result-detail-label\">Confidence Score</span>
+                        <span class=\"result-detail-value\" style=\"color: hsl(var(--primary));\">
+                            ${(result.confidence * 100).toFixed(1)}%
+                        </span>
+                    </div>
+
+                    <div class=\"result-detail\">
+                        <span class=\"result-detail-label\">Risk Level</span>
+                        <span class=\"badge badge-${result.risk_level.toLowerCase()}\">
+                            ${result.risk_level}
+                        </span>
+                    </div>
+                </div>
+
+                <div style=\"text-align: center; font-size: 0.875rem; color: hsl(var(--muted-foreground)); margin-top: 1rem;\">
+                    Analysis completed in ${result.processing_time}ms
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

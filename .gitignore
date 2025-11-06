@@ -1,0 +1,90 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.pdb
+*.egg
+*.egg-info/
+*.log
+*.sqlite3
+instance/
+.env
+env/
+venv/
+ENV/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# =========================
+# Data & Models
+# =========================
+data/*.csv
+!data/README.md   # keep any dataset description
+*.pkl
+*.joblib
+*.h5
+
+# =========================
+# Node / React Frontend
+# =========================
+frontend
+
+
+# =========================
+# Logs & Temp
+# =========================
+*.log
+logs/
+*.tmp
+*.temp
+tmp/
+temp/
+*.bak
+*.swp
+*.swo
+
+# =========================
+# Docker
+# =========================
+*.pid
+*.seed
+docker-compose.override.yml
+**/docker-data/
+**/volumes/
+**/secrets/
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# =========================
+# Output / Results
+# =========================
+result.json
+*.out
+*.jsonl
+*.pickle
+*.tar.gz
+
+# =========================
+# Miscellaneous
+# =========================
+__MACOSX/
+*.orig
+*.rej
